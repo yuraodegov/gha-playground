@@ -35,7 +35,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Run Linter
-        run: echo "Running linter..."
+        # Experiment: the linter fails, so "deploy" must be skipped
+        run: |
+          echo "Running linter..."
+          echo "Lint error: line too long"
+          exit 1
 
   deploy:
     needs:
