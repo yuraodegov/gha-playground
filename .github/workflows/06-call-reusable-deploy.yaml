@@ -6,20 +6,24 @@ on:
       environment:
         description: 'Deployment environment'
         required: true
-        type: string
-        choices:
+        # Fix 1: "type: choice" + "options" gives a drop-down list.
+        # "type: string" + "choices" was silently ignored (plain text field).
+        type: choice
+        options:
           - staging
           - production
+        default: staging
 
 jobs:
   staging:
-    uses: ./.github/workflows/reusable-deploy.yaml
+    # Fix 2: the path must match the real file name (06-reusable-deploy.yaml)
+    uses: ./.github/workflows/06-reusable-deploy.yaml
     with:
       environment: staging
   prod:
-    if: ${{ github.event.inputs.environment == 'production' }}
+    if: ${{ inputs.environment == 'production' }}
     needs: staging
-    uses: ./.github/workflows/reusable-deploy.yaml
+    uses: ./.github/workflows/06-reusable-deploy.yaml
     with:
       environment: production
     secrets: inherit
